@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Note Search Application</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+  }
+  .container {
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    width: 350px;
+  }
+  h2 {
+    margin-bottom: 15px;
+    color: #1a73e8;
+    text-align: center;
+  }
+  input, button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+  button {
+    cursor: pointer;
+    background: #1a73e8;
+    color: white;
+    border: none;
+  }
+  button:hover {
+    background: #155ab6;
+  }
+  .note {
+    background: #e8f0fe;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Note Search App</h2>
+  <input type="text" id="noteInput" placeholder="Add a note">
+  <button onclick="addNote()">Add Note</button>
+  <input type="text" id="noteSearch" placeholder="Search notes..." onkeyup="searchNotes()">
+  <div id="notesContainer"></div>
+</div>
+
+<script>
+let notes = [];
+
+function addNote() {
+  const noteText = document.getElementById('noteInput').value.trim();
+  if(noteText) {
+    notes.push(noteText);
+    document.getElementById('noteInput').value = "";
+    displayNotes();
+  }
+}
+
+function displayNotes() {
+  const container = document.getElementById('notesContainer');
+  container.innerHTML = "";
+  notes.forEach(note => {
+    const div = document.createElement('div');
+    div.className = "note";
+    div.textContent = note;
+    container.appendChild(div);
+  });
+}
+
+function searchNotes() {
+  const searchTerm = document.getElementById('noteSearch').value.toLowerCase();
+  document.querySelectorAll('#notesContainer .note').forEach(note => {
+    note.style.display = note.textContent.toLowerCase().includes(searchTerm) ? '' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>
